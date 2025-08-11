@@ -19,29 +19,27 @@ CTR prediction plays a vital role in:
 CTR Distributed Training/
 ├── Data/
 │ └── fairjob.csv/
-│ ├── criteo_fairness_dataset_2024-01-01_2024-05-20.csv # Raw dataset from Kaggle
+│ ├── criteo_fairness_dataset_2024-01-01_2024-05-20.csv # Raw dataset (NOT tracked)
 │ └── README.md # Dataset description & license
 │
 ├── Model/
 │ ├── ctr_model.py # PyTorch Wide & Deep CTR model architecture
-│ └── pycache/ # Python cache files
+│ └── pycache/ # Python bytecode (ignored)
 │
 ├── Scripts/
-│ ├── preprocess.py # Data preprocessing: cleaning, encoding, scaling, dataset splitting
-│ ├── train.py # Single-GPU training loop, metrics, checkpoint saving
-│ ├── app.py # FastAPI REST service for real-time CTR prediction
-│ └── pycache/ # Python cache files
+│ ├── preprocess.py # Clean/encode/scale/split; exports encoders & scaler
+│ ├── train.py # Training loop; saves best_model.pt + artifacts.pkl
+│ ├── app.py # FastAPI service: POST /predict, GET /health
+│ └── pycache/ # Python bytecode (ignored)
 │
-├── Utils/
-│ └── (empty for now, planned logger utilities)
 │
-├── artifacts.pkl # Saved encoders, scaler, and column lists from training
-├── best_model.pt # Best-performing model weights (PyTorch state_dict)
-
+├── artifacts.pkl # Encoders + scaler + column lists (NOT tracked)
+├── best_model.pt # Trained weights (NOT tracked)
+└── README.md
 
 ---
 
-## 📊 Dataset Description
+## Dataset Description
 **Source:** [Kaggle – Criteo Fairness in Job Ads Dataset](https://www.kaggle.com/datasets/borhanitrash/fairness-in-job-ads-dataset)  
 **Size:** ~1,072,226 rows, 55 columns  
 **Purpose:** Train CTR models and measure fairness across demographic groups.
@@ -58,8 +56,29 @@ CTR Distributed Training/
   - `displayrandom` – whether positions were randomized
 
 ---
+## Git ignore policy
 
-## ⚙️ Current Components
+We keep the repo lightweight and reproducible by excluding large/generated files:
+
+- **Data/**
+  - `Data/**` (except dataset README) – large raw/processed data should not live in git history.
+  - Rationale: size, licensing, and reproducibility (fetch from source instead).
+
+- **Model artifacts**
+  - `*.pt`, `*.pth`, `*.pkl`, `artifacts.pkl` – trained weights and fitted encoders/scalers.
+  - Rationale: binary blobs; rebuildable; use releases/LFS/artifact storage instead.
+
+- **Python caches**
+  - `__pycache__/`, `*.pyc`, `*.pyo`, `*.pyd`
+  - Rationale: generated locally by the interpreter.
+
+- **Env/IDE files**
+  - `.venv/`, `venv/`, `env/`, `*.env`, `.vscode/`, `.idea/`, `.DS_Store`
+  - Rationale: local-only configuration, secrets, OS cruft.
+
+---
+
+##  Current Components
 
 ### **1. Data Preprocessing** – `Scripts/preprocess.py`
 - Reads the raw CSV dataset.
