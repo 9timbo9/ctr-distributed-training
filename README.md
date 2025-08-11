@@ -16,6 +16,8 @@ CTR prediction plays a vital role in:
 
 ## Repository Structure
 
+```bash
+
 CTR Distributed Training/
 ├── Data/
 │ └── fairjob.csv/
@@ -36,7 +38,7 @@ CTR Distributed Training/
 ├── artifacts.pkl # Encoders + scaler + column lists (NOT tracked)
 ├── best_model.pt # Trained weights (NOT tracked)
 └── README.md
-
+```
 ---
 
 ## Dataset Description
