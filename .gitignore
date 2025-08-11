@@ -1,0 +1,24 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Artifacts / models
+*.pt
+*.pth
+*.pkl
+artifacts.pkl
+
+# Data
+Data/**
+!Data/**/README.md   # keep dataset readme if you want
+
+# Envs / OS / IDE
+.venv/
+venv/
+env/
+*.env
+.DS_Store
+.vscode/
+.idea/
